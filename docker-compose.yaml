@@ -1,0 +1,55 @@
+version: '3'
+services:
+  makemkv:
+    image: jlesage/makemkv:latest
+    ports:
+      - "5800:5800"
+    environment:
+      AUTO_DISC_RIPPER: 1
+      AUTO_DISC_RIPPER_EJECT: 1
+      AUTO_DISC_RIPPER_INTERVAL: 60
+      AUTO_DISC_RIPPER_MIN_TITLE_LENGTH: 1200
+    volumes:
+      - "./makemkv/config:/config:rw"
+      - "./makemkv/storage:/storage:ro"
+      - "./makemkv/output:/output:rw"
+    devices:
+      - "/dev/sr0"
+      - "/dev/sg0"
+
+  handbrake:
+    image: jlesage/handbrake:latest
+    ports:
+      - "5801:5800"
+    volumes:
+      - "./handbrake/config:/config:rw"
+      - "./handbrake/storage:/storage:ro"
+      - "./makemkv/output:/watch:rw"
+      - "./handbrake/output:/output:rw"
+    environment:
+      AUTOMATED_CONVERSION: 1
+      AUTOMATED_CONVERSION_NON_VIDEO_FILE_ACTION: move
+      AUTOMATED_CONVERSION_SOURCE_STABLE_TIME: 60
+      AUTOMATED_CONVERSION_CHECK_INTERVAL: 30
+      AUTOMATED_CONVERSION_PRESET: "Custom/Intel QSV x.265"
+      AUTOMATED_CONVERSION_FORMAT: "mkv"
+      AUTOMATED_CONVERSION_KEEP_SOURCE: 0
+    devices:
+      # Intel Quick Sync
+      - "/dev/dri:/dev/dri"
+  
+  filebot:
+    image: jlesage/filebot:latest
+    ports:
+      - "5802:5800"
+    volumes:
+      - "./filebot/config:/config:rw"
+      - "./handbrake/output:/watch:rw"
+      - "./plex/media:/output:rw"
+    environment:
+      AMC_INTERVAL: 30
+      AMC_INPUT_STABLE_TIME: 60
+      AMC_ACTION: move
+      AMC_MUSIC_FORMAT: /output/music/{albumArtist}/{album}/{music}.{ext}
+      AMC_MOVIE_FORMAT: /output/movies/{n} ({y}).{ext}
+      AMC_SERIES_FORMAT: /output/tv/{n}/Season {s}/{n} - {s00e00} - {t}.{ext}
