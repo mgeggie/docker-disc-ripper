@@ -1,13 +1,14 @@
-version: '3'
 services:
   makemkv:
     image: jlesage/makemkv:latest
     ports:
       - "5800:5800"
     environment:
+      PUID: 1000
+      PGID: 1000
       AUTO_DISC_RIPPER: 1
       AUTO_DISC_RIPPER_EJECT: 1
-      AUTO_DISC_RIPPER_INTERVAL: 60
+      AUTO_DISC_RIPPER_INTERVAL: 30
       AUTO_DISC_RIPPER_MIN_TITLE_LENGTH: 1200
     volumes:
       - "./makemkv/config:/config:rw"
@@ -17,26 +18,24 @@ services:
       - "/dev/sr0"
       - "/dev/sg0"
 
-  handbrake:
-    image: jlesage/handbrake:latest
-    ports:
-      - "5801:5800"
+  encoder:
+    build: ./ffmpeg
     volumes:
-      - "./handbrake/config:/config:rw"
-      - "./handbrake/storage:/storage:ro"
       - "./makemkv/output:/watch:rw"
-      - "./handbrake/output:/output:rw"
+      - "./encoder/output:/output:rw"
     environment:
-      AUTOMATED_CONVERSION: 1
-      AUTOMATED_CONVERSION_NON_VIDEO_FILE_ACTION: move
-      AUTOMATED_CONVERSION_SOURCE_STABLE_TIME: 60
-      AUTOMATED_CONVERSION_CHECK_INTERVAL: 30
-      AUTOMATED_CONVERSION_PRESET: "Custom/Intel QSV x.265"
-      AUTOMATED_CONVERSION_FORMAT: "mkv"
-      AUTOMATED_CONVERSION_KEEP_SOURCE: 0
+      PUID: 1000
+      PGID: 1000
+      STABLE_TIME: 60
+      CHECK_INTERVAL: 30
+      KEEP_SOURCE: 0
+      VAAPI_DEVICE: /dev/dri/renderD128
+      VIDEO_BITRATE: 8M
     devices:
-      # Intel Quick Sync
       - "/dev/dri:/dev/dri"
+    group_add:
+      - "44"   # video
+      - "991"  # render
   
   filebot:
     image: jlesage/filebot:latest
@@ -44,9 +43,11 @@ services:
       - "5802:5800"
     volumes:
       - "./filebot/config:/config:rw"
-      - "./handbrake/output:/watch:rw"
+      - "./encoder/output:/watch:rw"
       - "./plex/media:/output:rw"
     environment:
+      PUID: 1000
+      PGID: 1000
       AMC_INTERVAL: 30
       AMC_INPUT_STABLE_TIME: 60
       AMC_ACTION: move

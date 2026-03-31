@@ -1,9 +1,12 @@
-/watch/Kiki's Delivery Service_t00.mkv
-/watch/Kiki's Delivery Service_t01.mkv
-/watch/Kiki's Delivery Service_t02.mkv
-/watch/Dumb Money-FPL_MainFeature_t00.mkv
-/watch/Ponyo_t00.mkv
-/watch/Ponyo_t02.mkv
-/watch/Ponyo_t03.mkv
-/watch/Ponyo_t04.mkv
-/watch/Ponyo_t05.mkv
+/watch/THE WIND RISES/The Wind Rises_t00.mkv
+/watch/THE WIND RISES/The Wind Rises_t01.mkv
+/watch/THE WIND RISES/The Wind Rises_t02.mkv
+/watch/THE WIND RISES/The Wind Rises_t04.mkv
+/watch/KIKIS_DELIVERY_SERVICE_BD/Kiki's Delivery Service_t02.mkv
+/watch/ANDOR_COMPLETE_FIRST_SEASON_D1/Andor- The Complete First Season Disc 1_t01.mkv
+/watch/ANDOR_COMPLETE_FIRST_SEASON_D1/Andor- The Complete First Season Disc 1_t02.mkv
+/watch/ANDOR_COMPLETE_FIRST_SEASON_D1/Andor- The Complete First Season Disc 1_t03.mkv
+/watch/ANDOR_COMPLETE_FIRST_SEASON_D2/Andor- The Complete First Season Disc 2_t00.mkv
+/watch/ANDOR_COMPLETE_FIRST_SEASON_D2/Andor- The Complete First Season Disc 2_t01.mkv
+/watch/ANDOR_COMPLETE_FIRST_SEASON_D2/Andor- The Complete First Season Disc 2_t02.mkv
+/watch/ANDOR_COMPLETE_FIRST_SEASON_D2/Andor- The Complete First Season Disc 2_t03.mkv

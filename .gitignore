@@ -19,3 +19,8 @@ makemkv/config/xdg/state
 
 makemkv/config/data
 makemkv/config/log
+filebot/config/amc-exlude-list.txt
+filebot/config/history.xml
+filebot/config/license.psm
+filebot/config/amc-exlude-list.txt
+filebot/config/amc-exlude-list.txt
